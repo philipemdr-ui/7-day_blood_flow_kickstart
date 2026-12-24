@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>7-Day Blood Flow Kickstart</title>
+<style>
+:root{
+  --bg:#0c0906; --bg2:#14100b; --panel:#1b140d; --panel2:#221910;
+  --line:#3a2c1c; --gold:#d9ab55; --gold2:#f0d08a; --red:#c92a2e; --red2:#e84545;
+  --text:#f3e9d7; --muted:#c9b99c; --dim:#9c8a6e; --ok:#7fc97f;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 85% -80px,rgba(201,42,46,.28),transparent 60%),radial-gradient(800px 500px at -10% 240px,rgba(217,171,85,.14),transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
+p{margin:0}
+a{color:var(--gold2)}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--gold)}
+/* HERO */
+.hero{padding:44px 0 8px;text-align:center}
+.cubes{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.cube{width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#f0564f,#8f1418 70%);box-shadow:inset 0 3px 6px rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.45),0 10px 22px rgba(201,42,46,.35);transform:rotate(-6deg)}
+.cube:nth-child(2){width:44px;height:44px;margin-top:-8px;transform:rotate(5deg)}
+.cube:nth-child(3){transform:rotate(11deg)}
+.hero h1{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700}
+.hero h1 .gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a87c2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{max-width:620px;margin:16px auto 0;color:var(--muted);font-size:1.06rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.chip{border:1px solid var(--line);background:rgba(27,20,13,.8);border-radius:999px;padding:8px 14px;font-size:.86rem;color:var(--text)}
+.chip b{color:var(--gold2)}
+.progress-card{margin:26px auto 0;max-width:620px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left}
+.progress-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.progress-card .pct{font-family:Georgia,serif;font-size:1.7rem;color:var(--gold2)}
+.bar{height:10px;border-radius:99px;background:#0a0705;border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .4s ease}
+.progress-card small{color:var(--dim);display:block;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 26px;font-weight:800;font-size:1rem;text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241703;box-shadow:0 10px 26px rgba(217,171,85,.25)}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.hero .btn{margin-top:24px}
+/* SECTIONS */
+section{margin-top:52px}
+.sec-head{margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-top:6px}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:640px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p+p{margin-top:12px}
+.card .muted{color:var(--muted)}
+.grid{display:grid;gap:14px}
+@media(min-width:640px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}}
+.rule .num{font-family:Georgia,serif;font-size:2rem;color:var(--red2)}
+.rule h3{font-size:1.15rem;margin:6px 0 6px}
+.rule p{color:var(--muted);font-size:.95rem}
+/* rhythm */
+.rhythm{display:grid;gap:0}
+.rhythm .step{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rhythm .step:last-child{border-bottom:0}
+.rhythm time{color:var(--gold2);font-weight:700;font-size:.9rem;padding-top:2px}
+.rhythm b{display:block}
+.rhythm span{color:var(--muted);font-size:.94rem}
+/* DAYS */
+.daytabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.daytabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 2px;font-weight:700;font-size:.82rem;line-height:1.2}
+.daytabs button small{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.daytabs button[aria-selected="true"]{background:linear-gradient(180deg,#2c1e10,#1e150c);border-color:var(--gold);color:var(--gold2)}
+.daytabs button.done{border-color:rgba(127,201,127,.55)}
+.daytabs button.done small{color:var(--ok)}
+.daypanel{display:none}
+.daypanel.active{display:block}
+.daypanel .focus{color:var(--muted);margin-top:8px}
+.daypanel h3{font-size:1.55rem}
+.daypanel h3 .dnum{color:var(--red2)}
+.blocks{display:grid;gap:12px;margin-top:18px}
+@media(min-width:640px){.blocks{grid-template-columns:1fr 1fr}}
+.block{background:rgba(12,9,6,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+.block h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.block p{color:var(--muted);font-size:.95rem}
+.block p b{color:var(--text)}
+/* checklist */
+.checklist{margin-top:20px}
+.checklist h4{margin:0 0 4px;font-size:1.05rem;font-family:Georgia,serif}
+.checklist .hint{color:var(--dim);font-size:.86rem;margin-bottom:10px}
+.check{display:flex;gap:12px;align-items:flex-start;background:rgba(12,9,6,.55);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:8px;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--red)}
+.check span{font-size:.97rem}
+.check:has(input:checked){border-color:rgba(217,171,85,.5)}
+.check:has(input:checked) span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(217,171,85,.6)}
+.daynav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.daynav .btn{flex:1;padding:12px 10px;font-size:.94rem}
+.daynav .btn[disabled]{opacity:.35;cursor:default}
+/* shopping */
+.shop h3{font-size:1.1rem;margin-bottom:8px;color:var(--gold2)}
+.shop ul{margin:0;padding-left:20px;color:var(--muted)}
+.shop li{margin:5px 0}
+.shop li::marker{color:var(--red2)}
+/* mistakes */
+.mistake{display:flex;gap:14px}
+.mistake .x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,69,69,.6);color:var(--red2);display:grid;place-items:center;font-weight:800;margin-top:2px}
+.mistake h3{font-size:1.08rem;margin-bottom:4px}
+.mistake p{color:var(--muted);font-size:.95rem}
+/* faq */
+details{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin-top:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.3rem;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .a{padding:0 18px 18px;color:var(--muted)}
+/* disclaimer */
+.disclaimer{border:1px solid var(--line);border-radius:var(--radius);padding:20px;color:var(--dim);font-size:.88rem;background:rgba(20,16,11,.7)}
+.disclaimer b{color:var(--muted)}
+.reset-row{text-align:center;margin-top:26px}
+.reset-row button{background:none;border:0;color:var(--dim);text-decoration:underline;font-size:.9rem;padding:10px}
+footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:44px}
+@media print{
+  body{background:#fff;color:#111}
+  .daytabs,.daynav,.hero .btn,.reset-row{display:none!important}
+  .daypanel{display:block!important;page-break-inside:avoid;margin-bottom:24px}
+  .card,.progress-card,details,.disclaimer{background:#fff;border-color:#ccc;color:#111}
+  .card .muted,.sec-head p,.block p,.rhythm span,.mistake p,details .a{color:#333}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="cubes" aria-hidden="true"><div class="cube"></div><div class="cube"></div><div class="cube"></div></div>
+    <p class="eyebrow">Your first week, done right</p>
+    <h1>7-Day <span class="gold">Blood Flow</span> Kickstart</h1>
+    <p class="sub">A simple 7-day routine to pair with your gelatin protocol — morning rhythm, smarter meals, a 10-minute walk after eating, and sleep that actually restores you. No extremes. Just consistency.</p>
+    <div class="chips">
+      <span class="chip"><b>7</b> days</span>
+      <span class="chip"><b>10 min</b> walk after meals</span>
+      <span class="chip"><b>1</b> daily checklist</span>
+      <span class="chip"><b>0</b> special equipment</span>
+    </div>
+    <div class="progress-card">
+      <div class="row"><span>Your week progress</span><span class="pct" id="pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Week progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+      <small id="progressNote">Tick off each day's checklist — your progress is saved on this device automatically.</small>
+    </div>
+    <a class="btn btn-gold" href="#days">Start Day 1 →</a>
+  </header>
+
+  <!-- WELCOME -->
+  <section id="welcome">
+    <div class="sec-head">
+      <p class="eyebrow">Welcome</p>
+      <h2>You've got the protocol.<br>Now build the routine around it.</h2>
+    </div>
+    <div class="card">
+      <p>Most men don't fail because the plan is wrong. They fail because the first week has no structure — the gelatin gets made at random times, meals stay heavy, the day is spent sitting, and sleep is an afterthought.</p>
+      <p class="muted">This Kickstart fixes that. For the next 7 days you'll follow one clear daily rhythm that supports healthy circulation habits: wake with light and water, take your gelatin ritual at the same time each day, eat in a way that keeps your energy steady, walk for 10 minutes after your main meals, hydrate through the day, and wind down properly at night.</p>
+      <p class="muted">Each day adds one small focus. By Day 7, the routine runs itself — and you simply repeat it into week two.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section id="how">
+    <div class="sec-head">
+      <p class="eyebrow">How to use this guide</p>
+      <h2>Three rules for the week</h2>
+    </div>
+    <div class="grid cols3">
+      <div class="card rule"><div class="num">1</div><h3>Same time, every day</h3><p>Prepare and take your gelatin exactly as your main protocol directs — at the same time daily. A fixed anchor time is what turns a protocol into a habit.</p></div>
+      <div class="card rule"><div class="num">2</div><h3>Walk after you eat</h3><p>Ten easy minutes after lunch and dinner. Not a workout — a stroll. It's the single simplest habit in this guide, and the one men skip most.</p></div>
+      <div class="card rule"><div class="num">3</div><h3>Tick the boxes</h3><p>Open your day each morning, follow the blocks, and check items off as you go. Aim for most boxes, most days — not perfection.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="serif" style="font-size:1.3rem;margin-bottom:6px">Your daily rhythm</h3>
+      <p class="muted" style="margin-bottom:6px">Adjust the clock times to your life — keep the order.</p>
+      <div class="rhythm">
+        <div class="step"><time>On waking</time><div><b>Light + water</b><span>Get daylight within an hour of waking and drink a full glass of water before coffee.</span></div></div>
+        <div class="step"><time>Morning</time><div><b>Gelatin ritual + protein breakfast</b><span>Your protocol, prepared the same way, at the same time. Breakfast with protein and fiber, not just sugar and caffeine.</span></div></div>
+        <div class="step"><time>Lunch</time><div><b>Balanced plate, then walk</b><span>Half vegetables, a palm-and-a-half of protein, a fist of smart carbs. Then 10 minutes on your feet.</span></div></div>
+        <div class="step"><time>Afternoon</time><div><b>Hydrate + move</b><span>Water through the afternoon. Stand, stretch or stroll for 2–3 minutes every hour you sit.</span></div></div>
+        <div class="step"><time>Dinner</time><div><b>Lighter, earlier, then walk</b><span>Finish eating 2–3 hours before bed when you can. Another easy 10-minute walk.</span></div></div>
+        <div class="step"><time>Evening</time><div><b>Wind down</b><span>Dim lights, screens down an hour before bed, cool dark room. Sleep is when the body does its repair work.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAYS -->
+  <section id="days">
+    <div class="sec-head">
+      <p class="eyebrow">The plan</p>
+      <h2>Your 7 days</h2>
+      <p>Tap a day to open it. Each day keeps the same backbone — morning routine, gelatin ritual, meals, walks, hydration, sleep — with one new focus layered on top.</p>
+    </div>
+    <div class="daytabs" role="tablist" aria-label="Choose a day" id="dayTabs"></div>
+    <div id="dayPanels"></div>
+  </section>
+
+  <!-- SHOPPING -->
+  <section id="shopping">
+    <div class="sec-head">
+      <p class="eyebrow">Keep it simple</p>
+      <h2>The one-trip shopping list</h2>
+      <p>Everything below is ordinary supermarket food. Buy what you like from each group — variety you enjoy beats a perfect list you abandon.</p>
+    </div>
+    <div class="grid cols2">
+      <div class="card shop"><h3>Protein</h3><ul><li>Eggs</li><li>Chicken breast or thighs</li><li>Salmon, sardines or mackerel</li><li>Greek yogurt (plain)</li><li>Lean beef or turkey, once or twice</li></ul></div>
+      <div class="card shop"><h3>Vegetables &amp; fruit</h3><ul><li>Leafy greens (spinach, arugula, lettuce)</li><li>Broccoli, peppers, tomatoes, cucumber</li><li>Berries and citrus fruit</li><li>Beets (fresh or cooked)</li><li>Garlic, onions, ginger, cinnamon</li></ul></div>
+      <div class="card shop"><h3>Smart carbs &amp; fats</h3><ul><li>Oats or whole-grain bread</li><li>Brown rice, quinoa or potatoes</li><li>Olive oil</li><li>Walnuts, almonds or mixed nuts</li><li>Avocado</li></ul></div>
+      <div class="card shop"><h3>For the ritual &amp; hydration</h3><ul><li>Your gelatin protocol ingredients, as directed in the main guide</li><li>Lemons or limes</li><li>Herbal tea (ginger, mint or chamomile)</li><li>A water bottle you'll actually carry</li></ul></div>
+    </div>
+  </section>
+
+  <!-- MISTAKES -->
+  <section id="mistakes">
+    <div class="sec-head">
+      <p class="eyebrow">Avoid these</p>
+      <h2>6 mistakes that stall week one</h2>
+    </div>
+    <div class="grid cols2" id="mistakeGrid"></div>
+  </section>
+
+  <!-- AFTER -->
+  <section id="after">
+    <div class="sec-head">
+      <p class="eyebrow">After Day 7</p>
+      <h2>Week two is just week one, repeated</h2>
+    </div>
+    <div class="card">
+      <p>Don't look for a new plan on Day 8. Look at your checklists: the days you ticked the most boxes are your template. Repeat that rhythm, keep the walks, keep the anchor time for your ritual, and protect your sleep.</p>
+      <p class="muted">Habits that support healthy circulation — regular movement, balanced meals, good sleep, not smoking, moderating alcohol — compound quietly. Give the routine a few consistent weeks before you judge it, and keep following your main protocol as directed.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <p class="eyebrow">Questions</p>
+      <h2>Frequently asked</h2>
+    </div>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <section aria-label="Important information">
+    <div class="disclaimer">
+      <p><b>Important:</b> This guide is general wellness and lifestyle information for adults. It is not medical advice and does not diagnose, treat, cure or prevent erectile dysfunction or any other condition. It makes no promise about sexual performance, size or duration. It does not replace your doctor, prescribed medication or any treatment plan. If you have a heart condition, blood-pressure issues, diabetes, kidney problems, take prescription medication, or have been told to limit fluids or exercise, talk to your doctor before changing your diet, exercise or supplement routine. Stop and seek medical care if you feel chest pain, severe breathlessness or dizziness while walking. Persistent erection difficulties can be an early sign of cardiovascular issues — that's worth a proper conversation with your doctor.</p>
+    </div>
+    <div class="reset-row"><button type="button" id="resetBtn">Reset my checklist progress</button></div>
+  </section>
+
+  <footer>7-Day Blood Flow Kickstart · General wellness information — not medical advice.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var DAYS=[
+{title:"Set the Foundation",focus:"Today is about anchors, not effort: fix your wake time, your ritual time and your bedtime. Everything else this week hangs on those three.",
+ morning:"Wake at the time you'll keep all week. Daylight outside or by a bright window within the hour, and a full glass of water before coffee. Two minutes of easy movement — shoulder rolls, neck turns, a few bodyweight squats if your knees allow.",
+ ritual:"Prepare your gelatin exactly as the main protocol directs, at the time you'll use every day this week. Set a phone reminder for that time, labelled simply “Ritual”.",
+ eat:"<b>Before:</b> nothing heavy in the hour before your ritual if the protocol asks for an empty stomach — follow its directions first. <b>After:</b> a protein breakfast (eggs, Greek yogurt with berries, or oats with nuts) so energy stays steady until lunch.",
+ move:"One 10-minute easy walk after your largest meal. Flat route, comfortable pace — you should be able to hold a conversation.",
+ evening:"Pick tonight's bedtime and work backwards: last meal 2–3 hours before, screens down an hour before. Lay out walking shoes where you'll see them tomorrow.",
+ checks:["Woke at my anchor time + daylight + water","Gelatin ritual at my fixed time","Protein breakfast","10-minute walk after my biggest meal","Water through the day (bottle refilled)","In bed at my planned time"]},
+{title:"Morning Circulation",focus:"Cold, stiff mornings are normal after 40. Today you add gentle movement early so the day starts warm instead of sluggish.",
+ morning:"After light and water, 3–5 minutes of easy mobility: ankle circles, calf raises holding a counter, gentle torso twists, marching in place. Nothing that hurts — just wake the system up.",
+ ritual:"Same time as yesterday. Notice how much easier it is when the time is fixed — that's the whole point of the anchor.",
+ eat:"<b>Before:</b> keep the pre-ritual window as your protocol directs. <b>After:</b> add colour to breakfast — berries, citrus or greens alongside your protein.",
+ move:"10 minutes after lunch <b>and</b> 10 after dinner today. Two short walks beat one long one for building the habit.",
+ evening:"Herbal tea instead of a late snack. If you drink alcohol, keep tonight alcohol-free and notice your sleep.",
+ checks:["Light + water + 3–5 min mobility","Gelatin ritual at my fixed time","Colourful protein breakfast","10-minute walk after lunch","10-minute walk after dinner","Alcohol-free evening, screens down early"]},
+{title:"Eat for Steady Energy",focus:"Heavy, sugary meals leave you sluggish and sleepy. Today you use the simple plate — no counting, no banned foods.",
+ morning:"Light, water, mobility. Then plan today's three meals before the day plans them for you.",
+ ritual:"Same time, same preparation. If you like, pair the ritual with a short pause — no phone — so it feels like a reset, not a chore.",
+ eat:"<b>The plate:</b> half vegetables, a palm-and-a-half of protein, a fist of smart carbs (rice, potatoes, whole grains), a thumb of olive oil or nuts. <b>Before the ritual</b> follow protocol directions; <b>after</b>, eat your next meal this way. Go easy on fried food, processed meats and sugary drinks today.",
+ move:"10 minutes after lunch and dinner. Add one flight of stairs or a gentle incline if it feels good.",
+ evening:"Finish dinner a little earlier than usual. A short walk, then wind down — notice whether the lighter evening changes how you feel at bedtime.",
+ checks:["Planned today's meals in the morning","Gelatin ritual at my fixed time","Plate method at lunch and dinner","No sugary drinks today","10-minute walk after lunch and dinner","Dinner finished 2–3 hours before bed"]},
+{title:"Move After Every Meal",focus:"Sitting all day is the quiet enemy of good circulation habits. Today, movement gets sprinkled through the whole day.",
+ morning:"Light, water, mobility — plus a brisk 2 minutes at the end (faster marching or a quick walk around the block) if your doctor has no objection to moderate exercise.",
+ ritual:"Same time. You're halfway through the week — check your progress bar at the top of this page.",
+ eat:"<b>Before/after the ritual:</b> as directed. Today add one circulation-friendly food you enjoy: leafy greens, beets, fatty fish, walnuts or berries. Enjoyment matters — you'll only repeat what you like.",
+ move:"10 minutes after each main meal, and stand or stroll 2–3 minutes every hour you sit. Set a quiet hourly reminder.",
+ evening:"Stretch calves and hips for 3 minutes before bed — the two areas that tighten most from sitting.",
+ checks:["Morning light, water and mobility","Gelatin ritual at my fixed time","10-minute walk after lunch","10-minute walk after dinner","Stood/moved every hour I sat","3-minute evening stretch"]},
+{title:"Sleep & Recovery",focus:"Poor sleep drags down energy, mood and motivation the next day. Tonight you treat sleep like part of the protocol — because it is.",
+ morning:"Light within the hour matters even more today: it's the strongest signal for tonight's sleep. Water, mobility, protein breakfast.",
+ ritual:"Same time. Keep caffeine to the morning only from today — none after midday.",
+ eat:"<b>Before/after the ritual:</b> as directed. Dinner lighter and earlier; if you're hungry later, a small protein snack (Greek yogurt, a handful of nuts) beats sugar.",
+ move:"Your two 10-minute walks, done before the evening wind-down. Keep late exercise gentle.",
+ evening:"The full wind-down: dim lights, shower warm, screens off an hour before bed, bedroom cool and dark, phone charging outside arm's reach if you can.",
+ checks:["Morning daylight within the hour","Gelatin ritual at my fixed time","No caffeine after midday","10-minute walk after lunch and dinner","Screens off 1 hour before bed","Cool, dark bedroom; in bed on time"]},
+{title:"Calm & Confidence",focus:"Stress and performance worry tighten everything up. Today is about lowering the pressure — in your day and in your head.",
+ morning:"Light, water, mobility. Then 2 minutes of slow breathing: in for 4 counts, out for 6. Longer exhales are a simple way to settle the nervous system.",
+ ritual:"Same time, unhurried. This is your daily proof that you show up for yourself.",
+ eat:"<b>Before/after the ritual:</b> as directed. Eat one meal today slowly, without a screen, and stop when you're satisfied rather than stuffed.",
+ move:"Two 10-minute walks. On one of them, leave the phone in your pocket and just walk.",
+ evening:"Connect, don't perform: conversation, closeness and affection with your partner — or time with people you like — without any pressure or scorekeeping. Keep alcohol moderate or skip it.",
+ checks:["2 minutes of slow breathing","Gelatin ritual at my fixed time","One slow, screen-free meal","10-minute walk after lunch and dinner","Alcohol moderate or skipped","Unhurried time with my partner / people I like"]},
+{title:"Lock In Week Two",focus:"You built the rhythm. Today you review it, keep what worked, and set up next week before motivation has to do any heavy lifting.",
+ morning:"Light, water, mobility. While breakfast cooks, look back at your six checklists: which boxes were easy? Which kept slipping?",
+ ritual:"Same time — seven for seven is the goal, but six is a strong week. Either way, the anchor is set.",
+ eat:"<b>Before/after the ritual:</b> as directed. Repeat your favourite plate-method meal from the week, and write next week's shopping list from the list in this guide.",
+ move:"Two 10-minute walks. If the week felt easy, make one walk 15 minutes or add a gentle hill.",
+ evening:"Plan week two in five minutes: same wake time, same ritual time, walks after meals, bedtime protected. Put the shopping list where you'll see it. Then rest — you earned it.",
+ checks:["Reviewed my week's checklists","Gelatin ritual at my fixed time","Repeated my favourite balanced meal","10-minute walk after lunch and dinner","Wrote next week's shopping list","Planned week two: same anchors, same rhythm"]}
+];
+var MISTAKES=[
+["Random ritual times","Taking the gelatin “whenever” is how protocols quietly die. One fixed anchor time, with a reminder, beats willpower."],
+["Skipping the walk because it's 'only' 10 minutes","That's exactly why it works — it's too small to skip. The walk after meals is the backbone habit of this week."],
+["A huge, heavy dinner","Going to bed stuffed wrecks sleep and next-morning energy. Lighter and earlier, then walk."],
+["Coffee all day, water never","Caffeine after midday steals tonight's sleep, and dehydration leaves you sluggish. Water first, coffee in the morning."],
+["All-or-nothing thinking","Missed a box? Tick the next one. A week of 70% checklists beats two perfect days followed by quitting."],
+["Expecting overnight change","Habits compound over weeks. Judge this routine after a few consistent weeks — and keep your doctor in the loop about your overall health."]];
+var FAQ=[
+["When exactly should I take the gelatin?","Follow your main protocol's directions for preparation, amount and timing relative to food — this guide doesn't change any of that. The Kickstart only adds one thing: pick a time you can keep every day and anchor the ritual to it."],
+["I missed a day. Do I start over?","No. Pick up with today's day and keep going. The goal is a repeatable rhythm, not a perfect streak. If you missed several days, restart at Day 1 — it takes a week, not a month."],
+["Is the 10-minute walk really enough?","It's a starting habit, not a full exercise program. Ten easy minutes after meals is achievable daily, supports digestion and steady energy, and breaks up long sitting. As it gets easy, extend one walk or add gentle hills — within any limits your doctor has set."],
+["What if I take medication or have a health condition?","Talk to your doctor before changing diet, exercise or supplements — especially with heart or blood-pressure conditions, diabetes, kidney issues, fluid restrictions, or prescription medication. Never stop or adjust prescribed treatment because of a wellness guide."],
+["Can I drink alcohol this week?","The guide suggests a few alcohol-free evenings so you can feel the difference in your sleep. If you drink, keep it moderate and earlier in the evening. If alcohol is hard to moderate, that's worth discussing with your doctor."],
+["What happens after Day 7?","Repeat the rhythm into week two: same anchors, same walks, same plate. Consistency over weeks is what supports healthy circulation habits — there's no new plan to buy or learn."]];
+
+var KEY="blood-flow-kickstart-v1";
+var state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+if(!state.checks)state.checks={};
+var activeDay=(typeof state.day==="number"&&state.day>=0&&state.day<7)?state.day:0;
+
+var tabsEl=document.getElementById("dayTabs");
+var panelsEl=document.getElementById("dayPanels");
+
+DAYS.forEach(function(d,i){
+  var b=document.createElement("button");
+  b.type="button";b.setAttribute("role","tab");b.id="tab-"+i;
+  b.innerHTML="<small>Day</small>"+(i+1);
+  b.addEventListener("click",function(){showDay(i,true)});
+  tabsEl.appendChild(b);
+
+  var p=document.createElement("article");
+  p.className="card daypanel";p.id="panel-"+i;
+  var blocks=[["Morning routine",d.morning],["Gelatin ritual",d.ritual],["Eat — before & after",d.eat],["Movement",d.move],["Evening & sleep",d.evening]];
+  var html="<h3><span class='dnum'>Day "+(i+1)+"</span> — "+d.title+"</h3><p class='focus'>"+d.focus+"</p><div class='blocks'>";
+  blocks.forEach(function(bl){html+="<div class='block'><h4>"+bl[0]+"</h4><p>"+bl[1]+"</p></div>"});
+  html+="</div><div class='checklist'><h4>Day "+(i+1)+" checklist</h4><p class='hint'>Saved automatically on this device.</p>";
+  d.checks.forEach(function(c,j){
+    var id="d"+i+"c"+j;
+    html+="<label class='check'><input type='checkbox' data-check='"+id+"'"+(state.checks[id]?" checked":"")+"><span>"+c+"</span></label>";
+  });
+  html+="</div><div class='daynav'>"
+    +"<button type='button' class='btn btn-ghost' data-nav='prev'"+(i===0?" disabled":"")+">← Day "+i+"</button>"
+    +"<button type='button' class='btn btn-gold' data-nav='next'"+(i===6?" disabled":"")+">Day "+(i+2)+" →</button></div>";
+  p.innerHTML=html;
+  panelsEl.appendChild(p);
+  p.querySelectorAll("[data-nav]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      showDay(i+(btn.getAttribute("data-nav")==="next"?1:-1),true);
+      document.getElementById("days").scrollIntoView({behavior:"smooth"});
+    });
+  });
+});
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function showDay(i,persist){
+  activeDay=Math.max(0,Math.min(6,i));
+  DAYS.forEach(function(_,j){
+    document.getElementById("panel-"+j).classList.toggle("active",j===activeDay);
+    document.getElementById("tab-"+j).setAttribute("aria-selected",j===activeDay?"true":"false");
+  });
+  if(persist){state.day=activeDay;save()}
+}
+function refreshProgress(){
+  var total=0,done=0;
+  DAYS.forEach(function(d,i){
+    var dayDone=0;
+    d.checks.forEach(function(_,j){total++;if(state.checks["d"+i+"c"+j]){done++;dayDone++}});
+    document.getElementById("tab-"+i).classList.toggle("done",dayDone===d.checks.length);
+  });
+  var pct=total?Math.round(done/total*100):0;
+  document.getElementById("pct").textContent=pct+"%";
+  document.getElementById("barFill").style.width=pct+"%";
+  document.getElementById("barWrap").setAttribute("aria-valuenow",pct);
+  document.getElementById("progressNote").textContent=
+    pct===100?"Week complete — repeat the rhythm into week two. Well done.":
+    done===0?"Tick off each day's checklist — your progress is saved on this device automatically.":
+    done+" of "+total+" boxes ticked. Keep going — most boxes, most days.";
+}
+panelsEl.addEventListener("change",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-check");
+  if(!id)return;
+  if(e.target.checked)state.checks[id]=true;else delete state.checks[id];
+  save();refreshProgress();
+});
+showDay(activeDay,false);refreshProgress();
+
+var mg=document.getElementById("mistakeGrid");
+MISTAKES.forEach(function(m){
+  var d=document.createElement("div");d.className="card mistake";
+  d.innerHTML="<div class='x' aria-hidden='true'>✕</div><div><h3>"+m[0]+"</h3><p>"+m[1]+"</p></div>";
+  mg.appendChild(d);
+});
+var fl=document.getElementById("faqList");
+FAQ.forEach(function(f){
+  var d=document.createElement("details");
+  d.innerHTML="<summary>"+f[0]+"</summary><p class='a'>"+f[1]+"</p>";
+  fl.appendChild(d);
+});
+
+/* reset (two-step, no dialogs) */
+var resetBtn=document.getElementById("resetBtn"),armed=false,armTimer=null;
+resetBtn.addEventListener("click",function(){
+  if(!armed){armed=true;resetBtn.textContent="Tap again to confirm reset";
+    armTimer=setTimeout(function(){armed=false;resetBtn.textContent="Reset my checklist progress"},4000);return}
+  clearTimeout(armTimer);armed=false;
+  state={checks:{},day:0};save();
+  panelsEl.querySelectorAll("input[data-check]").forEach(function(c){c.checked=false});
+  showDay(0,false);refreshProgress();
+  resetBtn.textContent="Progress reset ✓";
+  setTimeout(function(){resetBtn.textContent="Reset my checklist progress"},2500);
+});
+
+})();
+</script>
+</body>
+</html>
